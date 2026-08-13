@@ -107,7 +107,7 @@ export function OverviewSection() {
 
 export function WorldSelector() {
   const [active, setActive] = useState(0);
-  const world = worlds[active];
+  const world = worlds[active]!;
 
   return (
     <Section id="worlds" className="bg-void">
@@ -359,9 +359,9 @@ export function LearnLoopSection() {
             <div className="scanlines absolute inset-0 opacity-25" />
             <div className="relative">
               <p className="hud-label">Step {step + 1} / 4</p>
-              <h3 className="mt-4 text-2xl font-bold uppercase md:text-3xl">{loop[step].k}</h3>
+              <h3 className="mt-4 text-2xl font-bold uppercase md:text-3xl">{loop[step]!.k}</h3>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-                {loop[step].b}
+                {loop[step]!.b}
               </p>
               <div className="mt-10 grid grid-cols-2 gap-3">
                 {[
