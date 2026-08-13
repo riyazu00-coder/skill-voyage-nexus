@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as WorldsIndexRouteImport } from './routes/worlds.index'
+import { Route as WorldsSlugRouteImport } from './routes/worlds.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorldsIndexRoute = WorldsIndexRouteImport.update({
+  id: '/worlds/',
+  path: '/worlds/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorldsSlugRoute = WorldsSlugRouteImport.update({
+  id: '/worlds/$slug',
+  path: '/worlds/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/worlds/$slug': typeof WorldsSlugRoute
+  '/worlds/': typeof WorldsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/worlds/$slug': typeof WorldsSlugRoute
+  '/worlds': typeof WorldsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/worlds/$slug': typeof WorldsSlugRoute
+  '/worlds/': typeof WorldsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/worlds/$slug' | '/worlds/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/worlds/$slug' | '/worlds'
+  id: '__root__' | '/' | '/worlds/$slug' | '/worlds/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  WorldsSlugRoute: typeof WorldsSlugRoute
+  WorldsIndexRoute: typeof WorldsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/worlds/': {
+      id: '/worlds/'
+      path: '/worlds'
+      fullPath: '/worlds/'
+      preLoaderRoute: typeof WorldsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/worlds/$slug': {
+      id: '/worlds/$slug'
+      path: '/worlds/$slug'
+      fullPath: '/worlds/$slug'
+      preLoaderRoute: typeof WorldsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  WorldsSlugRoute: WorldsSlugRoute,
+  WorldsIndexRoute: WorldsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
