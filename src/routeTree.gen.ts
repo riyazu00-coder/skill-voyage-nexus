@@ -14,8 +14,10 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as CreateRouteImport } from './routes/create'
 import { Route as EducatorsRouteImport } from './routes/educators'
 import { Route as LearnRouteImport } from './routes/learn'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as ParentsRouteImport } from './routes/parents'
 import { Route as SafetyRouteImport } from './routes/safety'
+import { Route as SignupRouteImport } from './routes/signup'
 import { Route as WorldsIndexRouteImport } from './routes/worlds.index'
 import { Route as WorldsSlugRouteImport } from './routes/worlds.$slug'
 
@@ -44,6 +46,11 @@ const LearnRoute = LearnRouteImport.update({
   path: '/learn',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ParentsRoute = ParentsRouteImport.update({
   id: '/parents',
   path: '/parents',
@@ -52,6 +59,11 @@ const ParentsRoute = ParentsRouteImport.update({
 const SafetyRoute = SafetyRouteImport.update({
   id: '/safety',
   path: '/safety',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorldsIndexRoute = WorldsIndexRouteImport.update({
@@ -71,8 +83,10 @@ export interface FileRoutesByFullPath {
   '/create': typeof CreateRoute
   '/educators': typeof EducatorsRoute
   '/learn': typeof LearnRoute
+  '/login': typeof LoginRoute
   '/parents': typeof ParentsRoute
   '/safety': typeof SafetyRoute
+  '/signup': typeof SignupRoute
   '/worlds/$slug': typeof WorldsSlugRoute
   '/worlds/': typeof WorldsIndexRoute
 }
@@ -82,8 +96,10 @@ export interface FileRoutesByTo {
   '/create': typeof CreateRoute
   '/educators': typeof EducatorsRoute
   '/learn': typeof LearnRoute
+  '/login': typeof LoginRoute
   '/parents': typeof ParentsRoute
   '/safety': typeof SafetyRoute
+  '/signup': typeof SignupRoute
   '/worlds/$slug': typeof WorldsSlugRoute
   '/worlds': typeof WorldsIndexRoute
 }
@@ -94,8 +110,10 @@ export interface FileRoutesById {
   '/create': typeof CreateRoute
   '/educators': typeof EducatorsRoute
   '/learn': typeof LearnRoute
+  '/login': typeof LoginRoute
   '/parents': typeof ParentsRoute
   '/safety': typeof SafetyRoute
+  '/signup': typeof SignupRoute
   '/worlds/$slug': typeof WorldsSlugRoute
   '/worlds/': typeof WorldsIndexRoute
 }
@@ -107,8 +125,10 @@ export interface FileRouteTypes {
     | '/create'
     | '/educators'
     | '/learn'
+    | '/login'
     | '/parents'
     | '/safety'
+    | '/signup'
     | '/worlds/$slug'
     | '/worlds/'
   fileRoutesByTo: FileRoutesByTo
@@ -118,8 +138,10 @@ export interface FileRouteTypes {
     | '/create'
     | '/educators'
     | '/learn'
+    | '/login'
     | '/parents'
     | '/safety'
+    | '/signup'
     | '/worlds/$slug'
     | '/worlds'
   id:
@@ -129,8 +151,10 @@ export interface FileRouteTypes {
     | '/create'
     | '/educators'
     | '/learn'
+    | '/login'
     | '/parents'
     | '/safety'
+    | '/signup'
     | '/worlds/$slug'
     | '/worlds/'
   fileRoutesById: FileRoutesById
@@ -141,8 +165,10 @@ export interface RootRouteChildren {
   CreateRoute: typeof CreateRoute
   EducatorsRoute: typeof EducatorsRoute
   LearnRoute: typeof LearnRoute
+  LoginRoute: typeof LoginRoute
   ParentsRoute: typeof ParentsRoute
   SafetyRoute: typeof SafetyRoute
+  SignupRoute: typeof SignupRoute
   WorldsSlugRoute: typeof WorldsSlugRoute
   WorldsIndexRoute: typeof WorldsIndexRoute
 }
@@ -184,6 +210,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/parents': {
       id: '/parents'
       path: '/parents'
@@ -196,6 +229,13 @@ declare module '@tanstack/react-router' {
       path: '/safety'
       fullPath: '/safety'
       preLoaderRoute: typeof SafetyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/worlds/': {
@@ -221,8 +261,10 @@ const rootRouteChildren: RootRouteChildren = {
   CreateRoute: CreateRoute,
   EducatorsRoute: EducatorsRoute,
   LearnRoute: LearnRoute,
+  LoginRoute: LoginRoute,
   ParentsRoute: ParentsRoute,
   SafetyRoute: SafetyRoute,
+  SignupRoute: SignupRoute,
   WorldsSlugRoute: WorldsSlugRoute,
   WorldsIndexRoute: WorldsIndexRoute,
 }
