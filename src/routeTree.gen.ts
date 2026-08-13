@@ -10,12 +10,48 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as CreateRouteImport } from './routes/create'
+import { Route as EducatorsRouteImport } from './routes/educators'
+import { Route as LearnRouteImport } from './routes/learn'
+import { Route as ParentsRouteImport } from './routes/parents'
+import { Route as SafetyRouteImport } from './routes/safety'
 import { Route as WorldsIndexRouteImport } from './routes/worlds.index'
 import { Route as WorldsSlugRouteImport } from './routes/worlds.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreateRoute = CreateRouteImport.update({
+  id: '/create',
+  path: '/create',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EducatorsRoute = EducatorsRouteImport.update({
+  id: '/educators',
+  path: '/educators',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnRoute = LearnRouteImport.update({
+  id: '/learn',
+  path: '/learn',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParentsRoute = ParentsRouteImport.update({
+  id: '/parents',
+  path: '/parents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SafetyRoute = SafetyRouteImport.update({
+  id: '/safety',
+  path: '/safety',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorldsIndexRoute = WorldsIndexRouteImport.update({
@@ -31,30 +67,82 @@ const WorldsSlugRoute = WorldsSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/create': typeof CreateRoute
+  '/educators': typeof EducatorsRoute
+  '/learn': typeof LearnRoute
+  '/parents': typeof ParentsRoute
+  '/safety': typeof SafetyRoute
   '/worlds/$slug': typeof WorldsSlugRoute
   '/worlds/': typeof WorldsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/create': typeof CreateRoute
+  '/educators': typeof EducatorsRoute
+  '/learn': typeof LearnRoute
+  '/parents': typeof ParentsRoute
+  '/safety': typeof SafetyRoute
   '/worlds/$slug': typeof WorldsSlugRoute
   '/worlds': typeof WorldsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/create': typeof CreateRoute
+  '/educators': typeof EducatorsRoute
+  '/learn': typeof LearnRoute
+  '/parents': typeof ParentsRoute
+  '/safety': typeof SafetyRoute
   '/worlds/$slug': typeof WorldsSlugRoute
   '/worlds/': typeof WorldsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/worlds/$slug' | '/worlds/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/create'
+    | '/educators'
+    | '/learn'
+    | '/parents'
+    | '/safety'
+    | '/worlds/$slug'
+    | '/worlds/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/worlds/$slug' | '/worlds'
-  id: '__root__' | '/' | '/worlds/$slug' | '/worlds/'
+  to:
+    | '/'
+    | '/about'
+    | '/create'
+    | '/educators'
+    | '/learn'
+    | '/parents'
+    | '/safety'
+    | '/worlds/$slug'
+    | '/worlds'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/create'
+    | '/educators'
+    | '/learn'
+    | '/parents'
+    | '/safety'
+    | '/worlds/$slug'
+    | '/worlds/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  CreateRoute: typeof CreateRoute
+  EducatorsRoute: typeof EducatorsRoute
+  LearnRoute: typeof LearnRoute
+  ParentsRoute: typeof ParentsRoute
+  SafetyRoute: typeof SafetyRoute
   WorldsSlugRoute: typeof WorldsSlugRoute
   WorldsIndexRoute: typeof WorldsIndexRoute
 }
@@ -66,6 +154,48 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/create': {
+      id: '/create'
+      path: '/create'
+      fullPath: '/create'
+      preLoaderRoute: typeof CreateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/educators': {
+      id: '/educators'
+      path: '/educators'
+      fullPath: '/educators'
+      preLoaderRoute: typeof EducatorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn': {
+      id: '/learn'
+      path: '/learn'
+      fullPath: '/learn'
+      preLoaderRoute: typeof LearnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parents': {
+      id: '/parents'
+      path: '/parents'
+      fullPath: '/parents'
+      preLoaderRoute: typeof ParentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/safety': {
+      id: '/safety'
+      path: '/safety'
+      fullPath: '/safety'
+      preLoaderRoute: typeof SafetyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/worlds/': {
@@ -87,6 +217,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  CreateRoute: CreateRoute,
+  EducatorsRoute: EducatorsRoute,
+  LearnRoute: LearnRoute,
+  ParentsRoute: ParentsRoute,
+  SafetyRoute: SafetyRoute,
   WorldsSlugRoute: WorldsSlugRoute,
   WorldsIndexRoute: WorldsIndexRoute,
 }
