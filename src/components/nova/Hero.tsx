@@ -7,10 +7,10 @@ import { Particles, Starfield } from "./Starfield";
 import { worlds } from "@/data/worlds";
 
 const biomes = [
-  { label: "Neon City", top: "18%", left: "12%" },
+  { label: "Neon City", top: "16%", left: "6%" },
   { label: "Rocket Base", top: "26%", left: "78%" },
-  { label: "Ancient Ruins", top: "62%", left: "8%" },
-  { label: "Bio Jungle", top: "70%", left: "82%" },
+  { label: "Ancient Ruins", top: "34%", left: "4%" },
+  { label: "Bio Jungle", top: "62%", left: "84%" },
   { label: "AI Lab", top: "44%", left: "88%" },
 ];
 
